@@ -1,0 +1,168 @@
+{
+  "aws_instance": {
+    "service": "EC2",
+    "dimensions": [
+      "compute_hours",
+      "ebs_gb_month",
+      "transfer_gb"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_ebs_volume": {
+    "service": "EBS",
+    "dimensions": [
+      "storage_gb_month",
+      "provisioned_iops_month",
+      "throughput_mbps_month"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_db_instance": {
+    "service": "RDS",
+    "dimensions": [
+      "instance_hours",
+      "storage_gb_month",
+      "backup_gb_month",
+      "io_requests"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_ecs_service": {
+    "service": "ECS Fargate",
+    "dimensions": [
+      "vcpu_hours",
+      "memory_gb_hours",
+      "ephemeral_storage_gb_hours"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_lambda_function": {
+    "service": "Lambda",
+    "dimensions": [
+      "gb_seconds",
+      "requests",
+      "provisioned_concurrency_gb_seconds"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_s3_bucket": {
+    "service": "S3",
+    "dimensions": [
+      "storage_gb_month",
+      "read_requests",
+      "write_requests",
+      "transfer_gb"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_dynamodb_table": {
+    "service": "DynamoDB",
+    "dimensions": [
+      "read_request_units",
+      "write_request_units",
+      "storage_gb_month"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_apigatewayv2_api": {
+    "service": "API Gateway",
+    "dimensions": [
+      "requests",
+      "transfer_gb"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_cloudfront_distribution": {
+    "service": "CloudFront",
+    "dimensions": [
+      "requests",
+      "transfer_gb"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_nat_gateway": {
+    "service": "NAT Gateway",
+    "dimensions": [
+      "gateway_hours",
+      "processed_gb",
+      "transfer_gb"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_lb": {
+    "service": "Elastic Load Balancing",
+    "dimensions": [
+      "load_balancer_hours",
+      "capacity_unit_hours",
+      "transfer_gb"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_cloudwatch_log_group": {
+    "service": "CloudWatch",
+    "dimensions": [
+      "ingested_gb",
+      "retained_gb_month",
+      "queried_gb"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_ecr_repository": {
+    "service": "ECR",
+    "dimensions": [
+      "storage_gb_month",
+      "transfer_gb",
+      "scan_requests"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_sqs_queue": {
+    "service": "SQS",
+    "dimensions": [
+      "request_units"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_sns_topic": {
+    "service": "SNS",
+    "dimensions": [
+      "publish_requests",
+      "delivery_requests"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_route53_zone": {
+    "service": "Route 53",
+    "dimensions": [
+      "zone_months",
+      "queries",
+      "health_check_months"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  },
+  "aws_kms_key": {
+    "service": "KMS",
+    "dimensions": [
+      "key_months",
+      "requests"
+    ],
+    "status": "explicit_usage_mapping",
+    "limitations": "Buyer must supply matching regional prices and quantities; optional features and tiers require separate dimensions. No official prices bundled."
+  }
+}

@@ -1,0 +1,16 @@
+.venv/
+.local/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+.terraform/
+*.tfstate*
+*.tfplan
+.env*
+*.db*
+platform.local.yaml
+*.tsbuildinfo

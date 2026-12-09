@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "mode",
+    "profile",
+    "currency",
+    "region",
+    "allow_aws_api",
+    "automatic_apply",
+    "allow_paid_ai"
+  ],
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "mode": {
+      "const": "development"
+    },
+    "profile": {
+      "enum": [
+        "starter",
+        "professional",
+        "enterprise"
+      ]
+    },
+    "currency": {
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP",
+        "CLP"
+      ]
+    },
+    "region": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-[a-z]+-[0-9]+$"
+    },
+    "allow_aws_api": {
+      "const": false
+    },
+    "automatic_apply": {
+      "const": false
+    },
+    "allow_paid_ai": {
+      "const": false
+    }
+  }
+}

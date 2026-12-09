@@ -1,0 +1,10 @@
+{
+  "version": "1",
+  "mode": "development",
+  "profile": "professional",
+  "currency": "USD",
+  "region": "us-east-1",
+  "allow_aws_api": false,
+  "automatic_apply": false,
+  "allow_paid_ai": false
+}
