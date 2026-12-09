@@ -36,3 +36,7 @@ The seven roots are infrastructure components, not the completed cloud applicati
 ## Next implementation checkpoint
 
 Complete proposal lifecycle and source-drift review; connect supplied financial datasets to dashboard sessions; expand service-specific analysis and full cloud contracts. Do not label this development artifact commercial-ready or claim the full specification is complete.
+
+## Publication authorization
+
+The owner subsequently explicitly authorized public GitHub publication with a professional README aligned with the portfolio. This supersedes the earlier publication restriction only; AWS and paid-API restrictions remain in force.
