@@ -4,105 +4,146 @@
 
 **Analyze. Optimize. Automate. Save.**
 
-Architecture V2 · Serie 06/07 · Desarrollo 0.1.0 · Objetivo 1.0.0 · [English](README.md)
+Arquitectura V2 · Serie 06/07 · Desarrollo 0.1.0 · Objetivo 1.0.0 · [English](README.md)
 
-Plataforma local para convertir configuración Terraform y evidencia financiera en propuestas de optimización revisables. Permite inspeccionar infraestructura, estimar dimensiones de costo, comparar escenarios y generar cambios HCL sin conectarse a AWS.
+Base de análisis local para convertir configuración de infraestructura y evidencia financiera en propuestas de optimización revisables. Inspecciona Terraform, estima dimensiones declaradas de costo, compara escenarios y exporta cambios HCL sin conectarse a AWS.
 
-El flujo local está implementado. La especificación comercial completa y la integración cloud permanecen en desarrollo. [Estado](IMPLEMENTATION-STATUS.md) · [Validación](VALIDATION.md)
+**Estado de entrega:** demostración local implementada. La especificación comercial completa y la aplicación cloud siguen en desarrollo. [Estado de implementación](IMPLEMENTATION-STATUS.md) · [Validación](VALIDATION.md)
 
-## Uso empresarial
+[Arquitectura](#arquitectura) · [Vista local](#dashboard-propio--vista-previa-local) · [Inicio rápido](#inicio-rápido) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
-Ingenieros cloud y consultores pueden revisar los supuestos económicos de un cambio antes de introducir riesgo de despliegue. Los archivos originales permanecen intactos, los costos desconocidos son visibles y cada propuesta incluye evidencia, diff y hashes.
+## Valor para el negocio
 
-El producto funciona independientemente de los otros repositorios de la serie, de una cuenta AWS y de APIs de IA pagadas.
+Para ingenieros cloud, profesionales FinOps y consultores que revisan la justificación financiera de un cambio de infraestructura.
+
+| Necesidad | Mecanismo incluido | Utilidad para el equipo |
+| --- | --- | --- |
+| Explicar una estimación | Precios y uso explícitos, con valores desconocidos visibles | Identificar los supuestos que sustentan el subtotal. |
+| Comparar escenarios | Reconciliación Decimal, costos recurrentes y ROI con implementación | Revisar la economía del cambio antes de asumirla. |
+| Inspeccionar la modificación | Propuestas HCL aisladas, comparación estructural, diff y hashes | Revisar el cambio conservando intacta la fuente original. |
+
+El núcleo funciona sin otros repositorios, cuentas AWS ni APIs de IA de pago. Precios y resultados de la demostración son sintéticos. El ahorro proyectado depende de las entradas y no está garantizado.
 
 ## Arquitectura
 
 ![Flujo local implementado con fondo blanco](architecture/diagrams/local-flow.png)
 
-El motor inspecciona archivos suministrados, relaciona precios y consumo explícitos, calcula escenarios y genera propuestas aisladas. El dashboard obtiene sus resultados del backend Python. Los componentes Terraform cloud se mantienen separados del funcionamiento local.
+El motor inspecciona archivos aportados, evalúa supuestos explícitos de precio y uso, calcula escenarios y exporta propuestas HCL aisladas. El dashboard presenta resultados del backend Python. Los componentes Terraform cloud se mantienen separados de la aplicación local.
 
-[Infraestructura](terraform/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Metodología financiera](FINANCIAL-METHODOLOGY.md)
+[Alcance de infraestructura](terraform/README.md) · [Decisiones](ARCHITECTURE-DECISIONS.md) · [Metodología financiera](FINANCIAL-METHODOLOGY.md)
 
 ## Capacidades
 
-- **Inspección Terraform.** Análisis estático HCL y Plan JSON proporcionado, con tratamiento de valores desconocidos y sensibles.
-- **Estimación de costos.** Relación explícita entre región, precio, unidad y consumo; precios vencidos y cobertura incompleta permanecen visibles.
-- **Escenarios financieros.** Cálculos con Decimal, conciliación, distribución, compromisos, anomalías, proyecciones y ROI.
-- **Recomendaciones con evidencia.** La ausencia de métricas suficientes genera una indicación de investigación.
-- **Propuestas HCL.** Cambios literales permitidos, comparación estructural, preservación del original y artefactos revisables.
-- **Entrega local.** CLI, perfiles, dashboard React, reportes, instaladores y ZIP reproducible.
+- Inspección estática de recursos/módulos HCL y Plan JSON aportado, con tratamiento de valores sensibles y desconocidos. No ejecuta proveedores ni módulos.
+- Precios por región, unidad y moneda, antigüedad de evidencia y estimaciones incompletas. La matriz mapea 17 tipos de recursos Terraform en 18 categorías; ALB/NLB comparten `aws_lb`.
+- Reconciliación Decimal, asignación compartida, escenarios de compromisos con demanda constante, anomalías por mediana, crecimiento y ROI.
+- Recomendaciones basadas en evidencia: sin métricas suficientes el resultado requiere investigación; CPU por sí sola no demuestra una oportunidad de ajuste.
+- Ediciones literales HCL permitidas, comprobación estructural, archivos separados y revisión independiente simulada.
+- CLI, perfiles, reportes, dashboard React, instaladores y empaquetado reproducible.
 
-La matriz contempla 17 tipos de recursos Terraform correspondientes a 18 categorías de servicios. La demo usa precios sintéticos; no representa precios oficiales ni una factura completa. [Cobertura](docs/RESOURCE-COVERAGE.md)
+La cobertura de dimensiones declaradas no equivale a cobertura completa de una factura. [Matriz y límites](docs/RESOURCE-COVERAGE.md)
 
 ## Dashboard propio — vista previa local
 
-![Dashboard independiente con datos sintéticos](assets/dashboard.png)
+![Dashboard independiente con datos sintéticos calculados localmente](assets/dashboard.png)
 
-Esta interfaz pertenece al proyecto. **No es la consola oficial de AWS**. El proyecto es independiente y no está afiliado ni respaldado por AWS.
+**Es la interfaz del proyecto, no la AWS Management Console.** El proyecto es independiente y no está afiliado ni avalado por AWS.
 
-Las siete vistas muestran resumen, análisis Terraform, oportunidades, proyecciones/anomalías, propuestas, ROI y reportes. La interfaz actual es una vista de solo lectura de la demo.
+Siete vistas cubren resumen, Terraform, oportunidades, proyecciones/anomalías, propuestas, ROI y reportes. Los valores provienen del motor Python. La interfaz actual es una vista previa de solo lectura; CLI y servicios Python admiten otras entradas locales.
 
 ## Perfiles e integración
 
-| Perfil | Disponible actualmente | Evolución prevista |
+| Perfil | Disponible hoy | Evolución prevista |
 | --- | --- | --- |
-| Starter | Motor local compartido y configuración de desarrollo | Revisión individual |
-| Professional | Motor local compartido y configuración de desarrollo | Optimización en equipos |
-| Enterprise | Motor local compartido y configuración de desarrollo | Asignación organizacional e integración cloud |
+| Starter | Núcleo local y valores de desarrollo | Revisión individual de infraestructura. |
+| Professional | El mismo núcleo local | Optimización y gobierno de costos de equipo. |
+| Enterprise | El mismo núcleo local | Asignación organizacional e integración cloud revisada. |
 
-El selector de perfiles está implementado; los niveles comerciales diferenciados siguen pendientes. Todos conservan las mismas restricciones de seguridad.
+El selector está implementado; los niveles comerciales diferenciados siguen pendientes. Los perfiles comparten restricciones. La inspección de Terraform es independiente; descubrimiento cloud y conectores automáticos con el portafolio no están implementados.
+
+[Esquema](config/schema.json) · [Perfiles](profiles/) · [Cobertura](docs/RESOURCE-COVERAGE.md)
 
 ## Inicio rápido
 
-Requiere Python 3.10+, Node.js y npm. Ejecuta desde la raíz.
+Requiere Python 3.10+, Node.js y npm, desde la raíz del repositorio.
 
 **PowerShell**
 
-~~~powershell
+```powershell
 .\scripts\install.ps1
 .\.venv\Scripts\python.exe -m finops_platform dashboard
-~~~
+```
 
 **Bash**
 
-~~~bash
+```bash
 bash scripts/install.sh
 .venv/bin/python -m finops_platform dashboard
-~~~
+```
 
-Abre http://127.0.0.1:8790. Detén el servidor con Ctrl+C. La instalación fue probada en Windows; la ejecución nativa en Linux sigue pendiente.
+Abre `http://127.0.0.1:8790` y detén con Ctrl+C. La demo genera reportes JSON/HTML y una propuesta en `.local/demo`. Windows es la plataforma verificada; Linux nativo permanece sin probar.
+
+## Configuración y análisis
+
+Con el entorno virtual activo, o usando la ruta a su ejecutable Python:
+
+```bash
+python -m finops_platform configure --profile professional --output platform.local.yaml
+python -m finops_platform validate --config platform.local.yaml
+python -m finops_platform analyze . --root examples/terraform
+python -m finops_platform roi --baseline 1000 --optimized 700 --recurring 50 --implementation 1000 --acquisition 500
+python -m finops_platform demo
+python -m pytest -q
+python -m finops_platform package
+```
+
+Los comandos de configuración no sobrescriben archivos existentes. Las operaciones cloud y las APIs de pago están bloqueadas.
+
+## Seguridad y validación
+
+Las identidades de revisión local son simuladas y no establecen separación de funciones organizacional. El filtrado por nombre de clave no detecta todos los secretos posibles en HCL; entradas y propuestas deben tratarse como confidenciales.
+
+Pasaron **44 pruebas Python**, Ruff, compilación TypeScript/Vite y navegación de escritorio/móvil. Las **siete raíces Terraform** pasaron validación y planes simulados. Se verificaron instalación Windows limpia y repetida, integridad del archivo y empaquetado reproducible.
+
+Quedan pendientes API/identidad/procesamiento cloud, catálogos completos, optimización avanzada, escáneres y aceptación restante. Estos resultados corresponden al alcance de desarrollo, sin validación AWS real.
+
+[Evidencia](VALIDATION.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md) · [Seguridad](SECURITY.md) · [Estado de entrega](IMPLEMENTATION-STATUS.md)
 
 ## Mapa del repositorio
 
 | Ruta | Contenido |
 | --- | --- |
-| [finops_platform](finops_platform/) | Motores, CLI, propuestas y servidor local |
-| [dashboard/frontend](dashboard/frontend/) | Interfaz React y TypeScript |
+| [finops_platform](finops_platform/) | Análisis, finanzas, propuestas, CLI y servidor local |
+| [dashboard/frontend](dashboard/frontend/) | React, TypeScript y Vite |
 | [terraform](terraform/) | Siete raíces de componentes y pruebas simuladas |
-| [config](config/) / [profiles](profiles/) | Configuración y perfiles |
-| [tests](tests/) / [examples](examples/) | Pruebas y entradas sintéticas |
-| [scripts](scripts/) / [docs](docs/) | Instalación y documentación |
+| [config](config/) / [profiles](profiles/) | Esquema, presets y mapeo |
+| [examples](examples/) / [tests](tests/) | Datos sintéticos y pruebas de comportamiento |
+| [scripts](scripts/) / [docs](docs/) | Instalación, comprobaciones y límites |
 
-## Seguridad y verificación
+## Entrega y consultas comerciales
 
-Las identidades de revisión son simuladas. El filtrado de claves sensibles no garantiza detectar todos los secretos de un HCL arbitrario. Los archivos de entrada y las propuestas deben tratarse como confidenciales.
+La edición 0.1.0 permite inspeccionar el flujo local y definir una siguiente etapa de ingeniería. No es la versión comercial objetivo 1.0.0.
 
-Pasaron 44 pruebas Python, Ruff, compilación TypeScript/Vite, navegación en escritorio/móvil y validación de las siete raíces Terraform con proveedores simulados. La instalación limpia y repetida funcionó; dos paquetes equivalentes produjeron el mismo SHA-256. [Evidencia](VALIDATION.md)
+| Incluido | Implementación adicional |
+| --- | --- |
+| Análisis Python, dimensiones de costo y escenarios | Catálogos completos, CUR/Parquet y optimización avanzada |
+| Propuestas HCL y revisión simulada | Roles autenticados, ciclo completo de aprobación y control de cambios en la fuente |
+| Vista React, reportes, CLI e instaladores | Sesiones interactivas y niveles comerciales diferenciados |
+| Siete componentes Terraform, pruebas y empaquetado | Aplicación cloud, escáneres e integración real |
 
-La integración cloud, los catálogos completos, los escáneres y otras capacidades avanzadas siguen pendientes. No se afirma certificación productiva.
+**Ruta de evaluación:** ejecutar demo → revisar supuestos, reporte y diff → evaluar entradas locales compatibles → acordar integración y pruebas pendientes.
 
-## Distribución comercial
+[Descargar desarrollo 0.1.0](https://github.com/emanuelgm1998-byte/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Alcance comercial](PRODUCT.md) · [Dependencias](docs/DEPENDENCIES.md)
 
-El ZIP incluye código, documentación y manifiesto SHA-256. Excluye credenciales, datos locales, estado Terraform y cachés. Esta entrega de desarrollo no equivale a la versión comercial objetivo 1.0.0.
+El ZIP incluye manifiesto SHA-256 y checksum externo; excluye credenciales, datos locales, estado y cachés. El frontend se recompila después de extraerlo. Cada release conserva su versión fija. Los derechos comerciales requieren acuerdo con el propietario; las dependencias mantienen sus licencias.
 
-[Descargar paquete](https://github.com/emanuelgm1998-byte/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Alcance comercial](PRODUCT.md) · [Dependencias](docs/DEPENDENCIES.md)
-
-Para licenciamiento o implementación, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/).
+Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
 
 ## Autor y credenciales
 
 **Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
+Selecciona una insignia para verificar la credencial en Credly.
+
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" height="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce"></a>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" height="126" alt="CompTIA Security+ ce Certification"></a>

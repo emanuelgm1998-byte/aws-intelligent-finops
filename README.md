@@ -10,9 +10,19 @@ A local-first foundation for turning infrastructure configuration and financial 
 
 The local demonstration is implemented. The complete commercial specification and cloud runtime remain under engineering. [Implementation status](IMPLEMENTATION-STATUS.md) · [Validation](VALIDATION.md)
 
-## Business use
+[Architecture](#architecture) · [Local preview](#platform-dashboard--local-preview) · [Quick start](#quick-start) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
-Cloud engineers and consultants can inspect the financial assumptions behind a proposed infrastructure change. Source files remain intact, unknown costs remain visible and proposals include supporting evidence, a unified diff and file checksums. The local core works independently of other portfolio repositories, AWS accounts and paid AI APIs.
+## Business value
+
+For cloud engineers, FinOps practitioners and consultants reviewing the financial case for an infrastructure change. The local engine connects supplied Terraform and financial inputs to explicit assumptions, scenario calculations and reviewable HCL proposals.
+
+| Team need | Delivered mechanism | Practical value |
+| --- | --- | --- |
+| Explain an estimate | Declared price/usage dimensions and visible unknowns | Show which inputs support the subtotal and where evidence is missing. |
+| Compare an optimization scenario | Decimal reconciliation, recurring costs and implementation-aware ROI | Inspect the economics of a change before committing to it. |
+| Review infrastructure edits | Isolated literal HCL proposals, structural comparison, diff and hashes | Inspect the proposed edit while preserving the original source. |
+
+The local core works independently of other portfolio repositories, AWS accounts and paid AI APIs. Demonstration prices and outcomes are synthetic; projected savings depend on supplied inputs and are not guaranteed.
 
 ## Architecture
 
@@ -103,19 +113,28 @@ Starter, Professional and Enterprise currently select metadata within the shared
 
 Local review identities are simulated; they do not establish organizational separation of duties. Sensitive-key filtering cannot identify every secret in arbitrary HCL. Treat inputs and generated proposals as confidential.
 
+The recorded development validation passed **44 Python tests**, Ruff, TypeScript/Vite compilation and desktop/mobile browser navigation. All **seven Terraform roots** passed validation and mocked plans. Clean and repeated Windows installation and reproducible packaging were verified. [Validation evidence](VALIDATION.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md)
+
 Cloud API/identity/processing, complete catalogs, advanced optimization, policy/scanner integrations and remaining acceptance scenarios are pending. No live AWS validation or production certification is claimed. [Security](SECURITY.md) · [Delivery status](IMPLEMENTATION-STATUS.md)
 
-## Commercial distribution
+## Delivery and commercial enquiries
 
-**44 Python tests passed**, along with Ruff, TypeScript/Vite compilation and browser navigation at desktop and mobile sizes. The seven Terraform roots passed validation and mock-provider plans. A clean Windows installation and a repeated installation succeeded; equivalent source packages produced matching SHA-256 hashes. These checks cover the implemented development scope. [Evidence](VALIDATION.md) · [Engineering report](FINAL-ENGINEERING-REPORT.md)
+Development build 0.1.0 is available for inspecting the implemented local workflow and defining a further engineering engagement. It is not the target commercial 1.0.0 release.
 
-The source ZIP includes a per-file SHA-256 manifest and outer checksum. It excludes virtual environments, local data, credentials, state and caches. Rebuild the frontend after extraction.
+| Included in this edition | Separate implementation scope |
+| --- | --- |
+| Python analysis, declared-dimension estimates and financial scenarios | Complete service pricing, CUR/Parquet adapters and advanced optimization |
+| HCL proposal exports and simulated review | Authenticated roles, complete approval lifecycle and source-drift enforcement |
+| Seven-view React preview, reports, CLI and installers | Interactive customer sessions and differentiated commercial tiers |
+| Seven Terraform component roots, tests and source packaging | Cloud identity/API/processing, scanner suite and live acceptance |
 
-This development artifact is not the target commercial 1.0.0 release. Commercial licensing remains an owner decision; third-party dependencies retain their own licenses.
+**Evaluation path:** run the synthetic demo → inspect the assumptions, report and diff → evaluate supported local inputs → scope the missing integration and acceptance work.
 
-[Download source package](https://github.com/emanuelgm1998-byte/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Commercial scope](PRODUCT.md) · [Dependency inventory](docs/DEPENDENCIES.md)
+[Download development build 0.1.0](https://github.com/emanuelgm1998-byte/aws-intelligent-finops/releases/tag/v0.1.0-development) · [Commercial scope](PRODUCT.md) · [Dependency inventory](docs/DEPENDENCIES.md)
 
-For licensing or implementation discussions, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/). Commercial pricing, support and licensing terms require a separate agreement.
+The ZIP includes a per-file SHA-256 manifest and outer checksum, excluding credentials, local data, state and caches. Rebuild the frontend after extraction. Release assets are versioned snapshots. Commercial rights remain an owner decision; third-party dependencies retain their own licenses.
+
+To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
 
 ## Author and credentials
 
