@@ -12,18 +12,6 @@ The local demonstration is implemented. The complete commercial specification an
 
 [Architecture](#architecture) · [Local preview](#platform-dashboard--local-preview) · [Quick start](#quick-start) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
-## Commercial fit
-
-**Evaluate the economics of infrastructure changes before implementation.**
-
-**Best fit:** Platform and finance teams reviewing supplied Terraform and cost assumptions.
-
-**Current deliverable:** Local inspection, declared-dimension estimates, ROI and isolated HCL proposals.
-
-**Evaluation status:** Local development build; complete catalogs and cloud integrations remain.
-
-[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Business value
 
 For cloud engineers, FinOps practitioners and consultants reviewing the financial case for an infrastructure change. The local engine connects supplied Terraform and financial inputs to explicit assumptions, scenario calculations and reviewable HCL proposals.
@@ -35,6 +23,8 @@ For cloud engineers, FinOps practitioners and consultants reviewing the financia
 | Review infrastructure edits | Isolated literal HCL proposals, structural comparison, diff and hashes | Inspect the proposed edit while preserving the original source. |
 
 The local core works independently of other portfolio repositories, AWS accounts and paid AI APIs. Demonstration prices and outcomes are synthetic; projected savings depend on supplied inputs and are not guaranteed.
+
+**First evaluation scenario:** compare one infrastructure change with its baseline, review the covered cost dimensions and inspect the exported HCL diff before deciding whether to implement it. [Pilot scope and deliverables](COMMERCIAL-BRIEF.md)
 
 ## Architecture
 
@@ -147,6 +137,8 @@ Development build 0.1.0 is available for inspecting the implemented local workfl
 The ZIP includes a per-file SHA-256 manifest and outer checksum, excluding credentials, local data, state and caches. Rebuild the frontend after extraction. Release assets are versioned snapshots. Commercial rights remain an owner decision; third-party dependencies retain their own licenses.
 
 To scope an engagement, [contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with your intended use, existing environment and acceptance requirements. Licensing, implementation, pricing and support are agreed separately; no managed service or SLA is included by this repository.
+
+[Compare the other portfolio solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
 
 ## Author and credentials
 

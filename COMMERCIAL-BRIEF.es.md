@@ -1,46 +1,40 @@
-# Intelligent FinOps — ficha comercial
+# Intelligent FinOps — ficha de evaluación
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Alcance técnico](README.es.md) · [Metodología financiera](FINANCIAL-METHODOLOGY.md)
 
-## Decisión que facilita
+## La decisión que facilita
 
-Evaluar el impacto económico de cambios de infraestructura antes de implementarlos.
+¿La evidencia disponible justifica económicamente un cambio de infraestructura? El motor local permite que ingeniería cloud y finanzas revisen los mismos supuestos, comparen escenarios e inspeccionen una modificación Terraform propuesta.
 
-Cliente objetivo: Equipos de plataforma y finanzas que revisan Terraform y supuestos de costo. El propósito de la evaluación es comprobar encaje técnico antes de acordar implementación, licencia o soporte.
+Esta versión de desarrollo incluye inspección local de Terraform, estimaciones por dimensiones declaradas, escenarios financieros con Decimal, propuestas HCL aisladas y dashboard de consulta. Los catálogos completos de precios, descubrimiento cloud e integraciones de aprobación productiva quedan fuera del flujo local entregado.
 
-## Alcance disponible
+## Primer piloto acotado
 
-Inspección local, estimaciones por dimensiones, ROI y propuestas HCL aisladas.
+Ejecutar la demostración sintética y luego seleccionar una entrada local compatible y un cambio propuesto. Explicitar línea base, supuestos de carga, fecha del precio, región y moneda. Exportar reporte financiero y diff HCL aislado para revisión conjunta de ingeniería y finanzas.
 
-**Madurez:** Versión local de desarrollo; catálogos completos e integraciones cloud pendientes. El README y los informes de validación identifican las pruebas ejecutadas y sus límites. La disponibilidad pública del código no modifica su licencia.
+| Elemento de revisión | Entregable a inspeccionar | Pregunta de aceptación |
+| --- | --- | --- |
+| Cobertura de costos | Subtotal de dimensiones compatibles e incógnitas visibles | ¿Qué costos están incluidos, omitidos o sujetos a supuestos? |
+| Economía del escenario | Línea base, costos recurrentes, implementación y ROI | ¿Concilian las dimensiones compatibles y se mantiene coherencia de demanda y moneda? |
+| Propuesta de infraestructura | HCL exportado, comparación estructural, diff y hashes | ¿El cambio está dentro del alcance compatible y conserva intacta la fuente original? |
+| Transferencia de la decisión | Reporte y supuestos registrados | ¿Puede otro revisor reproducir el escenario e identificar la evidencia pendiente? |
 
-## Ejemplo de evaluación
+Los precios de la demostración son sintéticos. Ahorro y recuperación de inversión proyectados son resultados de escenarios, no resultados observados de facturación ni garantías.
 
-El comprador aporta: terraform, precios regionales fechados, supuestos de uso y línea base del negocio. Se selecciona un escenario acotado y se ejecuta la validación local documentada. Los resultados se convierten en una lista de decisiones, dependencias y trabajo pendiente para ese entorno.
+## Información para evaluar un caso del comprador
 
-## Modalidades para acordar
+Aportar Terraform saneado o Plan JSON suministrado, precios regionales fechados, supuestos de uso, costos de implementación y línea base del negocio. Los archivos y planes pueden contener información sensible; revisarlos antes de compartirlos. La evaluación local no requiere credenciales AWS.
 
-| Modalidad | Resultado que debe especificarse en la propuesta |
-| --- | --- |
-| Revisión de arquitectura | Alcance, restricciones, decisiones técnicas y backlog priorizado |
-| Piloto acotado | Un escenario, datos autorizados y evidencia de aceptación |
-| Implementación e integración | Adaptación al entorno, pruebas y plan de recuperación |
-| Transferencia operativa | Runbooks, responsables, formación y condiciones de soporte |
+El acuerdo debe definir tipos de recursos y dimensiones de costo compatibles, evidencia faltante y tipos de propuestas permitidos. El trabajo productivo requiere además aprobación autenticada, controles de cambios de fuente, aceptación del cambio y un período de medición posterior. La identidad del revisor local es simulada.
 
-Estas modalidades sirven para definir una propuesta; no constituyen paquetes contratados, precios publicados ni promesas de disponibilidad.
+## Alcance comercial
 
-## Criterios de aceptación propuestos
+Una evaluación puede entregar un registro de supuestos, reporte del escenario dentro del alcance compatible y una propuesta revisada para un cambio. Recolectores, catálogos, dashboards o automatización de despliegue adicionales requieren alcance explícito de implementación. Consultar la [matriz de cobertura](docs/RESOURCE-COVERAGE.md) antes de seleccionar una carga.
 
-Costos soportados conciliados; incógnitas visibles; cambios revisados; ahorro medido después de la aceptación.
+Licencia, implementación, costos operativos y soporte requieren acuerdo. La disponibilidad pública del código no concede derechos comerciales. Este repositorio no incluye servicio gestionado de optimización, compromiso de ahorro ni SLA.
 
-Cada contrato debe concretar alcance, entorno, responsables, evidencia requerida y tratamiento de defectos. Los resultados locales no sustituyen las pruebas en la infraestructura del comprador.
+## Comenzar por una decisión de costos
 
-## Responsabilidades y costos
+[Conversar con Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) indicando cambio de infraestructura, evidencia de costos disponible y responsable de la decisión. Mantener secretos y datos de infraestructura de clientes fuera de canales públicos.
 
-El comprador controla sus cuentas, datos, credenciales y autorizaciones. La propuesta debe identificar los recursos creados, los existentes, el propietario del estado y los costos de servicios externos. No se garantizan ahorros, cumplimiento normativo, disponibilidad ni SLA con este repositorio.
-
-Licencia, servicios profesionales, hosting y soporte se acuerdan por separado. Revisar las condiciones del repositorio antes del uso o la redistribución comercial.
-
-## Próximo paso
-
-[Contactar a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con el problema de negocio, entorno actual, escenario prioritario y criterios de éxito. No enviar secretos ni información de clientes por canales públicos.
+[Comparar soluciones del portafolio](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)

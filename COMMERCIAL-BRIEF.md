@@ -1,46 +1,40 @@
-# Intelligent FinOps — commercial brief
+# Intelligent FinOps — evaluation brief
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [Technical scope](README.md) · [Financial methodology](FINANCIAL-METHODOLOGY.md)
 
-## Business decision
+## The decision this supports
 
-Evaluate the economics of infrastructure changes before implementation.
+Is an infrastructure change economically justified by the available evidence? The local engine helps cloud engineers and finance stakeholders inspect the same assumptions, compare scenarios and review a proposed Terraform edit.
 
-Best fit: Platform and finance teams reviewing supplied Terraform and cost assumptions. Evaluation establishes technical fit before an implementation, license or support agreement.
+This development build includes local Terraform inspection, declared-dimension cost estimates, Decimal-based financial scenarios, isolated HCL proposals and a read-only dashboard preview. Complete pricing catalogs, cloud discovery and production approval integrations remain outside the delivered local workflow.
 
-## Available scope
+## A bounded first pilot
 
-Local inspection, declared-dimension estimates, ROI and isolated HCL proposals.
+Run the synthetic demonstration, then select a supported local input and one proposed change. Keep the baseline, workload assumptions, price date, Region and currency explicit. Export the financial report and isolated HCL diff for joint engineering and finance review.
 
-**Maturity:** Local development build; complete catalogs and cloud integrations remain. The README and validation reports identify executed checks and their limitations. Public source availability does not change the repository license.
+| Review item | Deliverable to inspect | Acceptance question |
+| --- | --- | --- |
+| Cost coverage | Supported dimension subtotal and visible unknowns | Which costs are included, omitted or dependent on assumptions? |
+| Scenario economics | Baseline, recurring costs, implementation inputs and ROI | Do supported dimensions reconcile, and is the comparison based on consistent demand and currency? |
+| Infrastructure proposal | Exported HCL, structural comparison, diff and hashes | Is the proposed edit within the supported scope, with original source preserved? |
+| Decision handover | Report and recorded assumptions | Can another reviewer reproduce the scenario and identify the evidence still needed? |
 
-## Evaluation scenario
+Demonstration prices are synthetic. Projected savings and payback are scenario outputs, not observed billing outcomes or guarantees.
 
-The buyer supplies: terraform inputs, dated regional prices, usage assumptions and business baseline. Select one bounded scenario and run the documented local validation. Use the evidence to identify decisions, dependencies and remaining integration work for that environment.
+## Information for a customer evaluation
 
-## Engagement options to scope
+Provide sanitized Terraform or supplied Plan JSON, dated regional prices, usage assumptions, implementation costs and the business baseline. Sensitive fields may appear in source files or plans; review them before sharing. No AWS credentials are required for the local evaluation.
 
-| Option | Outcome to define in a proposal |
-| --- | --- |
-| Architecture review | Constraints, technical decisions and a prioritized implementation backlog |
-| Bounded pilot | One scenario, authorized inputs and acceptance evidence |
-| Implementation and integration | Environment-specific adaptation, tests and a recovery plan |
-| Operational handover | Runbooks, ownership, training and support terms |
+A scoped engagement should define the supported resource types, cost dimensions, evidence gaps and permitted proposal types. Production work additionally requires authenticated approval, source-drift controls, change acceptance and a post-change measurement window. The current local reviewer identity is simulated.
 
-These are proposal structures, not contracted packages, published prices or availability commitments.
+## Commercial scope
 
-## Proposed acceptance criteria
+An evaluation can produce an assumption register, a supported-scope scenario report and a reviewed proposal for one change. Additional collectors, catalogs, dashboards or deployment automation require explicit implementation scope. See the [resource coverage matrix](docs/RESOURCE-COVERAGE.md) before selecting a workload.
 
-Supported costs reconcile; unknowns remain visible; proposed changes are reviewed; savings are measured after acceptance.
+Licensing, implementation, operating costs and support terms require agreement. Public source availability does not grant commercial rights. No managed optimization service, savings commitment or SLA is included by this repository.
 
-An agreement must specify scope, environment, accountable owners, evidence and defect handling. Local results do not replace acceptance in the buyer's infrastructure.
+## Start with one cost decision
 
-## Ownership and commercial boundaries
+[Discuss the scope with Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and identify the infrastructure change, available cost evidence and decision owner. Keep secrets and customer infrastructure records out of public channels.
 
-The buyer controls accounts, data, credentials and authorizations. Identify created and existing resources, state ownership and third-party service costs before integration. This repository guarantees no savings, regulatory certification, availability or SLA.
-
-Licensing, professional services, hosting and support are separate terms. Review the repository license before commercial use or redistribution.
-
-## Next step
-
-[Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the business problem, current environment, priority scenario and success criteria. Keep secrets and customer records out of public channels.
+[Compare portfolio solutions](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)

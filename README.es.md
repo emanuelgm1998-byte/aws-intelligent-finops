@@ -12,18 +12,6 @@ Base de análisis local para convertir configuración de infraestructura y evide
 
 [Arquitectura](#arquitectura) · [Vista local](#dashboard-propio--vista-previa-local) · [Inicio rápido](#inicio-rápido) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
-## Encaje comercial
-
-**Evaluar el impacto económico de cambios de infraestructura antes de implementarlos.**
-
-**Cliente objetivo:** Equipos de plataforma y finanzas que revisan Terraform y supuestos de costo.
-
-**Entregable actual:** Inspección local, estimaciones por dimensiones, ROI y propuestas HCL aisladas.
-
-**Estado de compra técnica:** Versión local de desarrollo; catálogos completos e integraciones cloud pendientes.
-
-[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
-
 ## Valor para el negocio
 
 Para ingenieros cloud, profesionales FinOps y consultores que revisan la justificación financiera de un cambio de infraestructura.
@@ -35,6 +23,8 @@ Para ingenieros cloud, profesionales FinOps y consultores que revisan la justifi
 | Inspeccionar la modificación | Propuestas HCL aisladas, comparación estructural, diff y hashes | Revisar el cambio conservando intacta la fuente original. |
 
 El núcleo funciona sin otros repositorios, cuentas AWS ni APIs de IA de pago. Precios y resultados de la demostración son sintéticos. El ahorro proyectado depende de las entradas y no está garantizado.
+
+**Primer escenario de evaluación:** comparar un cambio de infraestructura con su línea base, revisar las dimensiones de costo cubiertas y examinar el diff HCL exportado antes de decidir si implementar. [Alcance y entregables del piloto](COMMERCIAL-BRIEF.es.md)
 
 ## Arquitectura
 
@@ -150,6 +140,8 @@ La edición 0.1.0 permite inspeccionar el flujo local y definir una siguiente et
 El ZIP incluye manifiesto SHA-256 y checksum externo; excluye credenciales, datos locales, estado y cachés. El frontend se recompila después de extraerlo. Cada release conserva su versión fija. Los derechos comerciales requieren acuerdo con el propietario; las dependencias mantienen sus licencias.
 
 Para definir un proyecto, [contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica el uso previsto, tu entorno actual y los criterios de aceptación. Licencia, implementación, precio y soporte se acuerdan por separado. El repositorio no incluye un servicio gestionado ni un SLA.
+
+[Comparar con las otras soluciones del portafolio](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
 
 ## Autor y credenciales
 
