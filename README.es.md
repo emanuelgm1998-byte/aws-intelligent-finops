@@ -12,6 +12,18 @@ Base de análisis local para convertir configuración de infraestructura y evide
 
 [Arquitectura](#arquitectura) · [Vista local](#dashboard-propio--vista-previa-local) · [Inicio rápido](#inicio-rápido) · [Consultas comerciales](#entrega-y-consultas-comerciales)
 
+## Encaje comercial
+
+**Evaluar el impacto económico de cambios de infraestructura antes de implementarlos.**
+
+**Cliente objetivo:** Equipos de plataforma y finanzas que revisan Terraform y supuestos de costo.
+
+**Entregable actual:** Inspección local, estimaciones por dimensiones, ROI y propuestas HCL aisladas.
+
+**Estado de compra técnica:** Versión local de desarrollo; catálogos completos e integraciones cloud pendientes.
+
+[Alcance, evaluación y criterios de aceptación](COMMERCIAL-BRIEF.es.md) · [Conversar sobre tu proyecto](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Valor para el negocio
 
 Para ingenieros cloud, profesionales FinOps y consultores que revisan la justificación financiera de un cambio de infraestructura.

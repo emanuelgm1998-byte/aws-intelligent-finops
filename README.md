@@ -12,6 +12,18 @@ The local demonstration is implemented. The complete commercial specification an
 
 [Architecture](#architecture) · [Local preview](#platform-dashboard--local-preview) · [Quick start](#quick-start) · [Commercial enquiries](#delivery-and-commercial-enquiries)
 
+## Commercial fit
+
+**Evaluate the economics of infrastructure changes before implementation.**
+
+**Best fit:** Platform and finance teams reviewing supplied Terraform and cost assumptions.
+
+**Current deliverable:** Local inspection, declared-dimension estimates, ROI and isolated HCL proposals.
+
+**Evaluation status:** Local development build; complete catalogs and cloud integrations remain.
+
+[Scope, evaluation and acceptance criteria](COMMERCIAL-BRIEF.md) · [Discuss your project](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+
 ## Business value
 
 For cloud engineers, FinOps practitioners and consultants reviewing the financial case for an infrastructure change. The local engine connects supplied Terraform and financial inputs to explicit assumptions, scenario calculations and reviewable HCL proposals.
