@@ -99,3 +99,25 @@ def test_hcl_does_not_execute(tmp_path):
     result = analyze_hcl(tmp_path)
     assert not result["executed_terraform"]
     assert result["resources"][0]["attributes"]["instance_type"]["state"] == "dynamic"
+
+
+def test_allocation_never_turns_small_charges_into_credits():
+    weights = dict.fromkeys("dcba", "1")
+    assert allocate("0.02", weights) == {"a": "0.01", "b": "0.01", "c": "0.00", "d": "0.00"}
+    assert allocate("-0.02", weights) == {"a": "-0.01", "b": "-0.01", "c": "0.00", "d": "0.00"}
+
+
+def test_allocation_uses_largest_remainder_and_preserves_zero_weight():
+    assert allocate("0.05", {"a": 0, "b": "0.1", "c": "0.2"}) == {"a": "0.00", "b": "0.02", "c": "0.03"}
+    with pytest.raises(FinancialError):
+        allocate("1", {"a": "0"})
+
+
+def test_allocation_reconciles_all_cent_values():
+    for cents in range(101):
+        amount = Decimal(cents).scaleb(-2)
+        weights = {"b": "0.75", "a": "0.25", "c": "1.3", "d": "1.3"}
+        result = allocate(amount, weights)
+        assert sum(map(Decimal, result.values())) == amount
+        assert all(Decimal(value) >= 0 for value in result.values())
+        assert result == allocate(amount, dict(reversed(list(weights.items()))))

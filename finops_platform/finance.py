@@ -1,5 +1,6 @@
 """Deterministic, currency-aware financial primitives. No network dependencies."""
 from collections import defaultdict
+from fractions import Fraction
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 
@@ -76,16 +77,21 @@ def roi(baseline, optimized, recurring="0", implementation="0", acquisition="0")
 
 def allocate(total, weights):
     total = decimal(total).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-    parsed = {key: nonnegative(value) for key, value in weights.items()}
-    denominator = sum(parsed.values(), Decimal(0))
-    if not parsed or denominator == 0:
+    parsed = {key: Fraction(nonnegative(value)) for key, value in weights.items()}
+    denominator = sum(parsed.values())
+    if not denominator:
         raise FinancialError("Allocation needs positive total weight")
+
+    # Allocate whole cents first, then award remaining cents by fractional rank.
+    # Work on magnitudes so reversing a charge reverses each allocation exactly.
+    cents = abs(int(total * 100))
     keys = sorted(parsed)
-    result = {key: (total * parsed[key] / denominator).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP) for key in keys}
-    # Deterministic residual assignment preserves the source amount exactly.
-    recipient = max(keys, key=lambda key: parsed[key])
-    result[recipient] += total - sum(result.values(), Decimal(0))
-    return {key: money(value) for key, value in result.items()}
+    quotas = {key: divmod(cents * parsed[key] / denominator, 1) for key in keys}
+    residual = cents - sum(whole for whole, _ in quotas.values())
+    ranked = sorted(keys, key=lambda key: quotas[key][1], reverse=True)
+    extra = set(ranked[:residual])
+    sign = -1 if total < 0 else 1
+    return {key: money(Decimal(sign * (quotas[key][0] + int(key in extra))).scaleb(-2)) for key in keys}
 
 
 def commitment(eligible_hourly, discount_fraction, committed_hourly, hours):

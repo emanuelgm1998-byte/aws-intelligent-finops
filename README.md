@@ -2,7 +2,7 @@
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
-**Analyze. Optimize. Automate. Save.**
+**Compare Terraform changes with their costs, payback periods and allocation assumptions.**
 
 Architecture V2 · Series 06/07 · Development build 0.1.0 · Target 1.0.0 · [Español](README.es.md)
 
@@ -25,6 +25,16 @@ For cloud engineers, FinOps practitioners and consultants reviewing the financia
 The local core works independently of other portfolio repositories, AWS accounts and paid AI APIs. Demonstration prices and outcomes are synthetic; projected savings depend on supplied inputs and are not guaranteed.
 
 **First evaluation scenario:** compare one infrastructure change with its baseline, review the covered cost dimensions and inspect the exported HCL diff before deciding whether to implement it. [Pilot scope and deliverables](COMMERCIAL-BRIEF.md)
+
+### Can every team reconcile its share of a common charge?
+
+Split USD 0.02 equally across four teams. Two receive one cent each and the others receive zero. The largest remainder method preserves the invoice total and reverses the same shares for a credit. Equal remainders use ascending team keys.
+
+**Run locally** · Python 3.10+ with [requirements.lock](requirements.lock) · [Implementation](finops_platform/finance.py) · [Tests](tests/test_financial.py)
+
+```sh
+python -m pytest -q tests/test_financial.py -k allocation
+```
 
 ## Architecture
 

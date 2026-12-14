@@ -2,7 +2,7 @@
 
 # AWS Intelligent FinOps & Terraform Optimizer
 
-**Analyze. Optimize. Automate. Save.**
+**Compara cambios de Terraform según sus costos, plazos de recuperación y criterios de reparto.**
 
 Arquitectura V2 · Serie 06/07 · Desarrollo 0.1.0 · Objetivo 1.0.0 · [English](README.md)
 
@@ -25,6 +25,16 @@ Para ingenieros cloud, profesionales FinOps y consultores que revisan la justifi
 El núcleo funciona sin otros repositorios, cuentas AWS ni APIs de IA de pago. Precios y resultados de la demostración son sintéticos. El ahorro proyectado depende de las entradas y no está garantizado.
 
 **Primer escenario de evaluación:** comparar un cambio de infraestructura con su línea base, revisar las dimensiones de costo cubiertas y examinar el diff HCL exportado antes de decidir si implementar. [Alcance y entregables del piloto](COMMERCIAL-BRIEF.es.md)
+
+### ¿Cómo se concilia el reparto de un costo compartido?
+
+Al repartir USD 0,02 entre cuatro equipos con igual peso, dos reciben un centavo y los otros dos reciben cero. El método del mayor resto conserva el total de la factura e invierte el reparto para un abono. Los empates se resuelven por identificador ascendente.
+
+**Prueba local** · Python 3.10+ con [requirements.lock](requirements.lock) · [Código](finops_platform/finance.py) · [Pruebas](tests/test_financial.py)
+
+```sh
+python -m pytest -q tests/test_financial.py -k allocation
+```
 
 ## Arquitectura
 
